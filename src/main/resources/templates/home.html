@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>UrbanThread — Fashion Store</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>New Season. New You.</h1>
+        <p>Discover fresh styles across men's, women's, kids' and accessories collections.</p>
+        <a href="#products" class="btn-primary">Shop Now</a>
+    </div>
+</section>
+
+<main class="container" id="products">
+    <div class="filter-bar">
+        <span th:if="${selectedCategory}">
+            Showing: <strong th:text="${selectedCategory}"></strong>
+            &nbsp;|&nbsp; <a href="/">Clear filter</a>
+        </span>
+        <span th:unless="${selectedCategory}">Showing all products</span>
+    </div>
+
+    <div class="product-grid">
+        <div class="product-card" th:each="product : ${products}">
+            <a th:href="@{/product/{id}(id=${product.id})}">
+                <img th:src="${product.imageUrl}" alt="product image">
+                <div class="product-info">
+                    <h3 th:text="${product.name}"></h3>
+                    <p class="category" th:text="${product.category}"></p>
+                    <p class="price" th:text="'Rs. ' + ${product.price}"></p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <p th:if="${#lists.isEmpty(products)}" class="empty-msg">No products found in this category.</p>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+
+</body>
+</html>

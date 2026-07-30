@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Confirmed — UrbanThread</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container confirmation">
+    <div class="confirmation-box">
+        <h1>✅ Order Placed!</h1>
+        <p>Thank you — your order <strong th:text="'#' + ${order.id}"></strong> has been confirmed.</p>
+        <p>Total: <strong th:text="'Rs. ' + ${order.totalAmount}"></strong></p>
+        <p>Shipping to: <span th:text="${order.shippingAddress}"></span></p>
+        <a href="/" class="btn-primary">Continue Shopping</a>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+
+</body>
+</html>

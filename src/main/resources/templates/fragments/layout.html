@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+
+<header th:fragment="header" class="site-header">
+    <div class="header-inner">
+        <a href="/" class="logo">URBAN<span>THREAD</span></a>
+        <nav class="main-nav">
+            <a href="/">Home</a>
+            <a href="/?category=Men">Men</a>
+            <a href="/?category=Women">Women</a>
+            <a href="/?category=Kids">Kids</a>
+            <a href="/?category=Accessories">Accessories</a>
+        </nav>
+        <div class="header-actions">
+            <a href="/cart" class="icon-link">🛒 Cart</a>
+            <span sec:authorize="isAuthenticated()" class="user-info">
+                Hi, <span sec:authentication="name"></span>
+                <form th:action="@{/logout}" method="post" style="display:inline">
+                    <button type="submit" class="link-btn">Logout</button>
+                </form>
+            </span>
+            <span sec:authorize="isAnonymous()">
+                <a href="/login">Login</a> / <a href="/signup">Sign Up</a>
+            </span>
+        </div>
+    </div>
+</header>
+
+<footer th:fragment="footer" class="site-footer">
+    <p>&copy; 2026 UrbanThread. Built for demo &amp; DevOps practice purposes.</p>
+</footer>
+
+</body>
+</html>

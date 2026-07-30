@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up — UrbanThread</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container auth-container">
+    <div class="auth-box">
+        <h1>Create Account</h1>
+
+        <p class="error-msg" th:if="${error}" th:text="${error}"></p>
+
+        <form th:action="@{/signup}" method="post">
+            <label>Username
+                <input type="text" name="username" required>
+            </label>
+            <label>Email
+                <input type="email" name="email" required>
+            </label>
+            <label>Password
+                <input type="password" name="password" required minlength="6">
+            </label>
+            <button type="submit" class="btn-primary">Sign Up</button>
+        </form>
+
+        <p>Already have an account? <a href="/login">Login</a></p>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+
+</body>
+</html>

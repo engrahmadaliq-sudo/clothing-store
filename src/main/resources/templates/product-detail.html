@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${product.name} + ' — UrbanThread'"></title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container product-detail">
+    <div class="product-detail-grid">
+        <img th:src="${product.imageUrl}" alt="product image" class="detail-image">
+        <div class="detail-info">
+            <p class="category" th:text="${product.category}"></p>
+            <h1 th:text="${product.name}"></h1>
+            <p class="price" th:text="'Rs. ' + ${product.price}"></p>
+            <p class="description" th:text="${product.description}"></p>
+            <p class="stock" th:text="${product.stock} + ' items in stock'"></p>
+
+            <form th:action="@{/cart/add/{id}(id=${product.id})}" method="post" sec:authorize="isAuthenticated()">
+                <label>Qty:
+                    <input type="number" name="quantity" value="1" min="1" th:max="${product.stock}">
+                </label>
+                <button type="submit" class="btn-primary">Add to Cart</button>
+            </form>
+
+            <p sec:authorize="isAnonymous()">
+                <a href="/login" class="btn-primary">Login to purchase</a>
+            </p>
+
+            <a href="/" class="back-link">&larr; Back to shop</a>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+
+</body>
+</html>
